@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-title" content="前序" />
     <meta
       name="description"
-      content="前序，全球前沿科技情报终端。零广告、高信号分级、34,000+ 历史事件时间轴、关联标的实时行情与 AI 深度追问。"
+      content="前序，全球前沿科技情报终端。零广告、高信号分级、35,000+ 历史事件时间轴、关联标的实时行情与 AI 深度追问。"
     />
     <meta property="og:title" content="前序 · 前沿科技情报终端" />
     <meta property="og:type" content="website" />
@@ -21,7 +21,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/assets/brand/qianxu-symbol-v1.png" />
     <link rel="apple-touch-icon" href="/assets/brand/qianxu-symbol-v1.png" />
-    <link rel="stylesheet" href="/assets/theme.css?v=20261209e" />
+    <link rel="stylesheet" href="/assets/theme.css?v=20261216a" />
     <script>
       (function () {
         try {
@@ -37,18 +37,20 @@
     </script>
     <script src="/assets/vendor/marked.js" defer></script>
     <script src="/assets/vendor/purify.js" defer></script>
-    <script src="/assets/app.js?v=20261209e" defer></script>
-    <script src="/assets/home.js?v=20261209e" defer></script>
+    <script src="/assets/app.js?v=20261216a" defer></script>
+    <script src="/assets/home.js?v=20261216a" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
     <header class="topbar">
       <div class="topbar-main">
         <a class="logo" href="/" aria-label="前序首页">
           <img
             class="brand-symbol"
             src="/assets/brand/qianxu-symbol-v1.png"
-            width="40"
-            height="40"
+            width="36"
+            height="36"
             alt=""
             fetchpriority="high"
           />
@@ -62,13 +64,16 @@
           type="button"
           class="cmd-trigger"
           id="cmdTrigger"
-          aria-label="全局搜索"
+          aria-haspopup="dialog"
+          aria-label="打开命令面板（⌘K）"
+          title="打开命令面板 (⌘K / Ctrl+K)"
         >
           <span
             class="ui-icon"
+            aria-hidden="true"
             style="--icon: url(/assets/icons/search.svg)"
           ></span>
-          <span class="cmd-trigger-text">搜全库情报与标的…</span>
+          <span class="cmd-trigger-text">命令面板</span>
           <kbd class="cmd-kbd">⌘K</kbd>
         </button>
         <div class="topbar-actions">
@@ -76,158 +81,267 @@
             type="button"
             class="status-pill"
             id="updateStatus"
+            data-state="loading"
             aria-expanded="false"
             aria-controls="updateInfo"
-            title="点击查看更新详情"
+            title="点击展开系统运行与数据状态详情"
           >
             <span class="status-dot" aria-hidden="true"></span>
             <span class="status-text">读取中</span>
           </button>
           <button
+            type="button"
             class="icon-btn"
             id="refreshBtn"
-            title="刷新资讯"
-            aria-label="刷新资讯"
+            title="重新读取当前数据 (R)"
+            aria-label="刷新当前资讯数据"
           >
             <span
               class="ui-icon"
+              aria-hidden="true"
               style="--icon: url(/assets/icons/refresh-cw.svg)"
             ></span>
+            <span class="btn-label">刷新</span>
           </button>
           <button
+            type="button"
             class="icon-btn"
             id="themeBtn"
-            title="切换深浅主题"
+            aria-pressed="false"
+            title="切换浅色或深色主题 (T)"
             aria-label="切换深浅主题"
           >
             <span
               class="ui-icon"
+              aria-hidden="true"
               style="--icon: url(/assets/icons/sun-moon.svg)"
             ></span>
+            <span class="btn-label">浅色</span>
+          </button>
+          <button
+            type="button"
+            class="labeled-btn"
+            id="helpBtn"
+            title="查看键盘快捷键 (?)"
+            aria-haspopup="dialog"
+          >
+            <span class="btn-label">快捷键</span>
           </button>
         </div>
       </div>
-      <nav class="tabs" id="tabs" aria-label="资讯分类"></nav>
+      <div class="tabs-bar">
+        <div class="tabs-bar-inner">
+          <nav
+            class="tabs"
+            id="tabs"
+            role="tablist"
+            aria-label="资讯分类"
+          >
+            <button type="button" class="tab active" role="tab" data-cat="" aria-selected="true" aria-controls="feed">全部</button>
+            <button type="button" class="tab" role="tab" data-cat="人工智能" aria-selected="false" aria-controls="feed">人工智能</button>
+            <button type="button" class="tab" role="tab" data-cat="AI 基础设施" aria-selected="false" aria-controls="feed">AI 基础设施</button>
+            <button type="button" class="tab" role="tab" data-cat="半导体与先进制造" aria-selected="false" aria-controls="feed">半导体与先进制造</button>
+            <button type="button" class="tab" role="tab" data-cat="机器人" aria-selected="false" aria-controls="feed">机器人</button>
+            <button type="button" class="tab" role="tab" data-cat="商业航天" aria-selected="false" aria-controls="feed">商业航天</button>
+            <button type="button" class="tab" role="tab" data-cat="生物医药" aria-selected="false" aria-controls="feed">生物医药</button>
+            <button type="button" class="tab" role="tab" data-cat="量子科技" aria-selected="false" aria-controls="feed">量子科技</button>
+            <button type="button" class="tab" role="tab" data-cat="未来能源" aria-selected="false" aria-controls="feed">未来能源</button>
+            <button type="button" class="tab" role="tab" data-cat="新材料" aria-selected="false" aria-controls="feed">新材料</button>
+            <button type="button" class="tab" role="tab" data-cat="脑机接口" aria-selected="false" aria-controls="feed">脑机接口</button>
+            <button type="button" class="tab" role="tab" data-cat="网络安全" aria-selected="false" aria-controls="feed">网络安全</button>
+            <button type="button" class="tab" role="tab" data-cat="消费电子" aria-selected="false" aria-controls="feed">消费电子</button>
+            <button type="button" class="tab" role="tab" data-cat="地缘科技" aria-selected="false" aria-controls="feed">地缘科技</button>
+          </nav>
+          <button
+            type="button"
+            class="labeled-btn tabs-expand-btn"
+            id="tabsExpandBtn"
+            aria-expanded="false"
+            aria-controls="tabs"
+            title="展开或收起全部分类行"
+          >
+            <span class="btn-label">展开分类</span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main class="wrap home-wrap">
-      <div id="updateInfo" class="update-info" hidden></div>
-      <button id="newNews" class="new-news" hidden></button>
+    <main class="wrap home-wrap" id="mainContent">
+      <div
+        id="actionStatusBar"
+        class="action-status-bar"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="status-bar-left">
+          <span class="status-badge warn" data-status-badge>加载中</span>
+          <span class="status-bar-msg" data-status-msg>正在读取当前归档情报…</span>
+        </div>
+        <button type="button" class="status-undo-btn" data-status-undo hidden>撤销</button>
+      </div>
 
-      <section class="hero-intel" id="heroSection">
-        <div id="digest"></div>
-        <div class="pulse-strip" id="pulseStrip" hidden></div>
-        <div class="spotlight-wrap" id="spotlightWrap" hidden>
-          <div class="spotlight-head">
-            <span class="spotlight-label">今日重磅</span>
-            <span class="spotlight-sub">点击 0 延迟速览</span>
+      <div id="updateInfo" class="update-info" hidden></div>
+      <button type="button" id="newNews" class="new-news" hidden></button>
+
+      <section class="feed-toolbar" aria-label="情报视图与筛选工具栏">
+        <div class="toolbar-top">
+          <div class="view-tabs" id="viewSwitch" role="tablist" aria-label="信息视图">
+            <button type="button" role="tab" data-view="latest" aria-selected="true" aria-controls="feed" class="active">最新</button>
+            <button type="button" role="tab" data-view="signal" aria-selected="false" aria-controls="feed">重磅</button>
+            <button type="button" role="tab" data-view="global" aria-selected="false" aria-controls="feed">海外</button>
           </div>
-          <div class="spotlight-strip" id="highlights"></div>
+          <div class="toolbar-actions">
+            <button type="button" class="mini-pill" id="unreadBtn" aria-pressed="false">仅看未读</button>
+            <button type="button" class="mini-pill" id="markAllReadBtn" title="将当前列表标为已读（需确认）">全部已读</button>
+            <button type="button" class="mini-pill" id="searchBtn" aria-expanded="false" aria-controls="searchBar">高级筛选</button>
+            <button type="button" class="mini-pill danger" id="clearSavedBtn" hidden>清空收藏</button>
+            <div class="view-switch" id="scopeFilter" role="group" aria-label="资讯范围">
+              <button type="button" data-archive="0" aria-pressed="true">近期</button>
+              <button type="button" data-archive="1" aria-pressed="false">全库</button>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">
+          <h1 id="feedTitle">最新情报</h1>
+          <span id="resultCount" aria-live="polite">正在读取…</span>
         </div>
       </section>
 
-      <section class="search-area" id="searchBar" hidden>
-        <label class="search-field"
-          ><span
+      <section class="search-area" id="searchBar" hidden aria-label="搜索与条件筛选">
+        <div class="search-field">
+          <span
             class="ui-icon"
+            aria-hidden="true"
             style="--icon: url(/assets/icons/search.svg)"
-          ></span
-          ><input
+          ></span>
+          <input
             type="search"
             id="searchInput"
-            placeholder="搜索全部历史资讯（支持中英文、C++/5G、股票代码）"
-            aria-label="搜索全部历史资讯" /><button
-            class="icon-btn"
+            placeholder="搜索全部历史资讯（支持中英文、C++/5G、股票代码，按 / 快速聚焦）"
+            aria-label="搜索全部历史资讯"
+          />
+          <button
+            type="button"
+            class="labeled-btn"
             id="searchClear"
-            title="清除筛选"
-            aria-label="清除筛选"
+            title="清除筛选条件"
           >
             <span
               class="ui-icon"
+              aria-hidden="true"
               style="--icon: url(/assets/icons/x.svg)"
-            ></span></button
-        ></label>
+            ></span>
+            <span class="btn-label">清除筛选</span>
+          </button>
+        </div>
         <div class="filters">
           <label
             >来源<select id="sourceFilter">
               <option value="">全部来源</option>
             </select></label
-          ><label>起始日期（北京时间）<input type="date" id="fromFilter" /></label
-          ><label>截止日期（北京时间）<input type="date" id="toFilter" /></label>
+          >
+          <label>起始日期（北京时间）<input type="date" id="fromFilter" /></label>
+          <label>截止日期（北京时间）<input type="date" id="toFilter" /></label>
+          <div class="date-presets" role="group" aria-label="快捷日期筛选">
+            <button type="button" class="mini-pill" data-date-preset="0">今天</button>
+            <button type="button" class="mini-pill" data-date-preset="2">近 3 天</button>
+            <button type="button" class="mini-pill" data-date-preset="6">近 7 天</button>
+          </div>
         </div>
       </section>
 
       <div class="home-columns">
-        <section class="news-column">
-          <div class="feed-toolbar">
-            <div class="toolbar-top">
-              <div class="view-tabs" id="viewSwitch" role="tablist" aria-label="信息视图">
-                <button type="button" role="tab" data-view="latest" aria-selected="true" class="active">最新</button>
-                <button type="button" role="tab" data-view="signal" aria-selected="false">重磅</button>
-                <button type="button" role="tab" data-view="global" aria-selected="false">海外</button>
-              </div>
-              <div class="toolbar-actions">
-                <button type="button" class="mini-pill" id="unreadBtn" aria-pressed="false">未读</button>
-                <button type="button" class="mini-pill" id="markAllReadBtn" title="将当前列表标为已读">全已读</button>
-                <button type="button" class="mini-pill" id="searchBtn" aria-label="高级筛选">筛选</button>
-                <div class="view-switch" id="scopeFilter" role="group" aria-label="资讯范围">
-                  <button type="button" data-archive="0" aria-pressed="true">近期</button>
-                  <button type="button" data-archive="1" aria-pressed="false">全库</button>
+        <section class="news-column" aria-label="前沿科技情报列表">
+          <section class="hero-intel" id="heroSection" aria-label="今日简报与多空风向">
+            <div id="digest">
+              <div class="digest-hero" aria-busy="true">
+                <div class="skeleton-lines">
+                  <div class="skel-line short"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line title"></div>
                 </div>
               </div>
             </div>
-            <div class="section-title compact-title">
-              <h1 id="feedTitle">最新情报</h1>
-              <span id="resultCount"></span>
+            <div class="pulse-strip" id="pulseStrip" hidden></div>
+            <div class="spotlight-wrap" id="spotlightWrap" hidden>
+              <div class="spotlight-head">
+                <span class="spotlight-label">今日重磅</span>
+                <span class="spotlight-sub">点击 0 延迟速览</span>
+              </div>
+              <div class="spotlight-strip" id="highlights"></div>
             </div>
-          </div>
+          </section>
 
-          <div id="feed" class="feed"></div>
-          <button id="more" class="more-btn" hidden>加载更多情报</button>
+          <div id="feed" class="feed" aria-busy="true">
+            <div class="skel-card"><div class="skel-main"><div class="skel-line title"></div><div class="skel-line"></div><div class="skel-line short"></div></div><div class="skel-thumb"></div></div>
+            <div class="skel-card"><div class="skel-main"><div class="skel-line title"></div><div class="skel-line"></div><div class="skel-line short"></div></div><div class="skel-thumb"></div></div>
+            <div class="skel-card"><div class="skel-main"><div class="skel-line title"></div><div class="skel-line"></div><div class="skel-line short"></div></div><div class="skel-thumb"></div></div>
+            <div class="skel-card"><div class="skel-main"><div class="skel-line title"></div><div class="skel-line"></div><div class="skel-line short"></div></div><div class="skel-thumb"></div></div>
+          </div>
+          <button type="button" id="more" class="more-btn" hidden>加载更多情报</button>
         </section>
 
-        <aside class="side-column">
-          <div class="side-card" id="sectorCard" hidden>
+        <aside class="side-column" aria-label="赛道热度与系统状态">
+          <div class="side-card" id="sectorCard">
             <h2>赛道热度分布</h2>
-            <div id="sectorBars" class="sector-bars"></div>
+            <div id="sectorBars" class="sector-bars">
+              <div class="skeleton-lines">
+                <div class="skel-line"></div>
+                <div class="skel-line short"></div>
+                <div class="skel-line"></div>
+              </div>
+            </div>
           </div>
-          <div class="side-card" id="stockCard" hidden>
+          <div class="side-card" id="stockCard">
             <div class="side-card-head">
               <h2>热议标的</h2>
               <a href="stock.html" class="side-link">全部行情 →</a>
             </div>
-            <div id="hotStocksList" class="hot-stocks-list"></div>
+            <div id="hotStocksList" class="hot-stocks-list">
+              <div class="skeleton-lines">
+                <div class="skel-line"></div>
+                <div class="skel-line short"></div>
+                <div class="skel-line"></div>
+              </div>
+            </div>
           </div>
           <div class="side-card">
             <h2>系统运行状态</h2>
-            <div id="updateDetails" class="side-status"></div>
+            <div id="updateDetails" class="side-status">
+              <p>状态 <strong>读取中…</strong></p>
+            </div>
           </div>
         </aside>
       </div>
     </main>
 
     <nav class="tabbar" aria-label="主导航">
-      <a class="tabbar-btn active" href="/"
+      <a class="tabbar-btn active" href="/" aria-current="page"
         ><span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/newspaper.svg)"
         ></span
         ><span>情报</span></a
       ><a class="tabbar-btn" href="stock.html"
         ><span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/chart-no-axes-combined.svg)"
         ></span
         ><span>行情</span></a
-      ><button class="tabbar-btn" id="savedBtn">
+      ><button type="button" class="tabbar-btn" id="savedBtn" aria-pressed="false">
         <span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/bookmark.svg)"
         ></span
         ><span>收藏</span></button
-      ><button class="tabbar-btn" id="chatBtn">
+      ><button type="button" class="tabbar-btn" id="chatBtn">
         <span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/message-circle.svg)"
         ></span
         ><span>问 AI</span>

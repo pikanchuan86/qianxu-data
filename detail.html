@@ -16,7 +16,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/assets/brand/qianxu-symbol-v1.png" />
     <link rel="apple-touch-icon" href="/assets/brand/qianxu-symbol-v1.png" />
-    <link rel="stylesheet" href="assets/theme.css?v=20261209e" />
+    <link rel="stylesheet" href="assets/theme.css?v=20261216a" />
     <script>
       (function () {
         try {
@@ -35,40 +35,78 @@
     </script>
   </head>
   <body>
-    <div class="page-progress" id="pageProgress"></div>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+
     <header class="detail-head">
-      <button
-        class="icon-btn"
-        aria-label="返回"
-        onclick="
-          history.length > 1 ? history.back() : (location.href = 'index.html')
-        "
-      >
-        <span
-          class="ui-icon"
-          style="--icon: url(/assets/icons/arrow-left.svg)"
-        ></span>
-      </button>
-      <div class="ht page-identity">
-        <a class="page-brand" href="/" aria-label="前序首页"
-          ><img
-            src="/assets/brand/qianxu-symbol-v1.png"
-            width="28"
-            height="28"
-            alt=""
-          /><span>前序</span></a
-        ><span class="page-kind">情报详情</span>
+      <div class="detail-head-left">
+        <button
+          type="button"
+          class="icon-btn"
+          id="backBtn"
+          aria-label="返回上一页"
+        >
+          <span
+            class="ui-icon"
+            aria-hidden="true"
+            style="--icon: url(/assets/icons/arrow-left.svg)"
+          ></span>
+          <span class="btn-label">返回</span>
+        </button>
+        <div class="ht page-identity">
+          <a class="page-brand" href="/" aria-label="前序首页"
+            ><img
+              src="/assets/brand/qianxu-symbol-v1.png"
+              width="28"
+              height="28"
+              alt=""
+            /><span>前序</span></a
+          ><span class="page-kind">情报详情</span>
+        </div>
       </div>
       <div class="detail-head-actions">
-        <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">
+        <button
+          type="button"
+          class="labeled-btn"
+          id="cmdTrigger"
+          aria-haspopup="dialog"
+          title="打开命令面板 (⌘K)"
+        >
           <span
             class="ui-icon"
+            aria-hidden="true"
+            style="--icon: url(/assets/icons/search.svg)"
+          ></span>
+          <span class="btn-label">命令</span>
+        </button>
+        <button
+          type="button"
+          class="labeled-btn"
+          id="helpBtn"
+          aria-haspopup="dialog"
+          title="查看键盘快捷键 (?)"
+        >
+          <span class="btn-label">快捷键</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeBtn"
+          aria-pressed="false"
+          aria-label="切换深浅主题"
+          title="切换主题 (T)"
+        >
+          <span
+            class="ui-icon"
+            aria-hidden="true"
             style="--icon: url(/assets/icons/sun-moon.svg)"
           ></span>
+          <span class="btn-label">浅色</span>
         </button>
-        <button class="reader-ask-btn" id="askBtn" aria-label="问AI">
+        <button type="button" class="reader-ask-btn" id="askBtn" aria-label="向 AI 追问本篇报道">
           <span
             class="ui-icon"
+            aria-hidden="true"
             style="--icon: url(/assets/icons/message-circle.svg)"
           ></span>
           <span>问 AI</span>
@@ -76,19 +114,40 @@
       </div>
     </header>
 
-    <article class="article" id="article">
-      <div class="skeleton-lines" style="padding: 20px 0">
-        <div class="skel-line title"></div>
-        <div class="skel-line"></div>
-        <div class="skel-line"></div>
-        <div class="skel-line short"></div>
+    <main id="mainContent">
+      <div class="detail-status-wrap">
+        <div
+          id="actionStatusBar"
+          class="action-status-bar"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div class="status-bar-left">
+            <span class="status-badge warn" data-status-badge>加载中</span>
+            <span class="status-bar-msg" data-status-msg>正在读取情报详情…</span>
+          </div>
+          <button type="button" class="status-undo-btn" data-status-undo hidden>撤销</button>
+        </div>
       </div>
-    </article>
+
+      <article class="article" id="article" aria-busy="true">
+        <div class="skeleton-lines" style="padding: 12px 0">
+          <div class="skel-line short"></div>
+          <div class="skel-line title"></div>
+          <div class="skel-line"></div>
+          <div class="skel-line"></div>
+          <div class="skel-line"></div>
+          <div class="skel-line short"></div>
+        </div>
+      </article>
+    </main>
 
     <nav class="tabbar" aria-label="主导航">
       <a class="tabbar-btn" href="index.html"
         ><span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/newspaper.svg)"
         ></span
         ><span>情报</span></a
@@ -96,13 +155,15 @@
       <a class="tabbar-btn" href="stock.html"
         ><span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/chart-no-axes-combined.svg)"
         ></span
         ><span>行情</span></a
       >
-      <button class="tabbar-btn" id="chatBtn">
+      <button type="button" class="tabbar-btn" id="chatBtn">
         <span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/message-circle.svg)"
         ></span
         ><span>问 AI</span>
@@ -111,13 +172,14 @@
 
     <script src="assets/vendor/marked.js"></script>
     <script src="assets/vendor/purify.js"></script>
-    <script src="assets/app.js?v=20261209e"></script>
+    <script src="assets/app.js?v=20261216a"></script>
     <script>
       var A = window.AID;
       var CURRENT = null;
 
       function renderArticle(news, bodyText) {
         var el = document.getElementById("article");
+        el.setAttribute("aria-busy", "false");
         document.title = news.title + " · 前序";
         try {
           var og = document.querySelector('meta[property="og:title"]');
@@ -141,10 +203,76 @@
         else A.openChat();
       }
 
+      function loadArticleDetail(isManualRefresh) {
+        var id = A.getParam("id");
+        var el = document.getElementById("article");
+        el.setAttribute("aria-busy", "true");
+        if (isManualRefresh) {
+          A.announce("正在重新读取当前情报详情…", { tone: "loading" });
+        }
+        A.findNewsById([], id, function (news) {
+          if (!news) {
+            el.setAttribute("aria-busy", "false");
+            el.innerHTML =
+              '<div class="empty" role="alert">未找到这条情报（可能已归档或链接无效）<br><br><a class="action-pill primary" href="index.html">← 返回情报首页</a></div>';
+            A.announce("未找到对应的情报记录", { tone: "error" });
+            return;
+          }
+          CURRENT = news;
+          A.markRead(news.id);
+          renderArticle(news, news.body || "");
+          A.announce(isManualRefresh ? "已重新读取情报详情" : "情报详情已就绪", {
+            tone: "ok",
+            silentToast: !isManualRefresh,
+          });
+          if (!news.body) {
+            A.loadBody(news.id).then(function (body) {
+              if (body) renderArticle(news, body);
+            });
+          }
+        });
+      }
+
       A.bindChatControls();
+      A.syncThemeUI();
+      document.getElementById("backBtn").onclick = function () {
+        if (history.length > 1) history.back();
+        else location.href = "index.html";
+      };
       document.getElementById("chatBtn").onclick = openAsk;
       document.getElementById("askBtn").onclick = openAsk;
       document.getElementById("themeBtn").onclick = A.toggleTheme;
+      document.getElementById("cmdTrigger").onclick = function () {
+        A.openCommandPalette();
+      };
+      document.getElementById("helpBtn").onclick = A.openShortcutsHelp;
+
+      A.registerPageHooks({
+        onRefresh: function () {
+          loadArticleDetail(true);
+        },
+        onSearch: function () {
+          A.openCommandPalette();
+        },
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName) || "";
+        var typing =
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          (e.target && e.target.isContentEditable);
+        if (typing || document.querySelector("dialog.aid-dialog[open]")) return;
+        if (e.key === "a" || e.key === "A") {
+          e.preventDefault();
+          openAsk();
+        } else if ((e.key === "s" || e.key === "S") && CURRENT) {
+          e.preventDefault();
+          var saveBtn = document.querySelector('#article [data-action="save"]');
+          if (saveBtn) saveBtn.click();
+        }
+      });
 
       window.addEventListener("scroll", function () {
         var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -153,25 +281,7 @@
         if (bar) bar.style.width = pct + "%";
       });
 
-      (function () {
-        var id = A.getParam("id");
-        var el = document.getElementById("article");
-        A.findNewsById([], id, function (news) {
-          if (!news) {
-            el.innerHTML =
-              '<div class="empty">未找到这条新闻<br><br><a class="action-pill" href="index.html">← 返回首页</a></div>';
-            return;
-          }
-          CURRENT = news;
-          A.markRead(news.id);
-          renderArticle(news, news.body || "");
-          if (!news.body) {
-            A.loadBody(news.id).then(function (body) {
-              if (body) renderArticle(news, body);
-            });
-          }
-        });
-      })();
+      loadArticleDetail(false);
     </script>
   </body>
 </html>

@@ -14,7 +14,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/assets/brand/qianxu-symbol-v1.png" />
     <link rel="apple-touch-icon" href="/assets/brand/qianxu-symbol-v1.png" />
-    <link rel="stylesheet" href="assets/theme.css?v=20261209e" />
+    <link rel="stylesheet" href="assets/theme.css?v=20261216a" />
     <script>
       (function () {
         try {
@@ -26,254 +26,166 @@
             "data-theme",
             d ? "dark" : "light",
           );
+          document.documentElement.dataset.fontScale =
+            localStorage.getItem("aid-font-scale") || "md";
         } catch (e) {}
       })();
     </script>
-    <style>
-      .q-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 16px;
-        margin: 14px 16px;
-      }
-      .q-hero {
-        padding: 22px 20px;
-      }
-      .q-hero-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .q-name {
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--text);
-      }
-      .q-sym {
-        font-size: 13px;
-        color: var(--text-3);
-        margin-left: 8px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-      }
-      .q-mkt {
-        font-size: 11px;
-        color: var(--brand-ink);
-        background: var(--brand-soft);
-        border-radius: 99px;
-        padding: 2px 8px;
-        margin-left: 8px;
-        font-weight: 600;
-      }
-      .q-price {
-        font-size: 36px;
-        font-weight: 800;
-        margin: 12px 0 4px;
-        font-variant-numeric: tabular-nums;
-        line-height: 1.1;
-      }
-      .q-chg {
-        font-size: 16px;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-      }
-      .q-time {
-        font-size: 12px;
-        color: var(--text-3);
-        margin-top: 8px;
-        font-variant-numeric: tabular-nums;
-      }
-      .q-ask-btn {
-        margin-top: 14px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 8px;
-        background: var(--brand-soft);
-        color: var(--brand-ink);
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .q-ask-btn:hover {
-        background: var(--brand);
-        color: var(--on-brand);
-      }
-      .up {
-        color: var(--up);
-      }
-      .down {
-        color: var(--down);
-      }
-      .q-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 13px 16px;
-        border-top: 1px solid var(--border);
-        cursor: pointer;
-        transition: background 0.14s;
-      }
-      .q-row:hover {
-        background: var(--surface-2);
-      }
-      .q-row:first-child {
-        border-top: none;
-      }
-      .q-row .l .nm {
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--text);
-      }
-      .q-row .l .sy {
-        font-size: 12px;
-        color: var(--text-3);
-        font-variant-numeric: tabular-nums;
-      }
-      .q-row .r {
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-      }
-      .q-row .r .p {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text);
-      }
-      .q-row .r .c {
-        font-size: 12.5px;
-        font-weight: 700;
-      }
-      .note {
-        font-size: 12px;
-        color: var(--text-3);
-        line-height: 1.6;
-        margin: 8px 18px 4px;
-      }
-      .rel-news {
-        margin: 8px 16px 24px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 4px 16px;
-      }
-      .rel-news a {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 14px;
-        color: var(--text);
-        padding: 12px 0;
-        border-top: 1px solid var(--border);
-        line-height: 1.5;
-      }
-      .rel-news a:first-child {
-        border-top: none;
-      }
-      .rel-news a small {
-        color: var(--text-3);
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-      }
-      .mkt-tabs {
-        display: flex;
-        gap: 8px;
-        padding: 8px 16px 0;
-        overflow-x: auto;
-      }
-      .mkt-tab {
-        font-size: 13px;
-        padding: 6px 14px;
-        border-radius: 99px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--text-2);
-        cursor: pointer;
-        white-space: nowrap;
-      }
-      .mkt-tab.active {
-        background: var(--brand);
-        border-color: var(--brand);
-        color: var(--on-brand);
-        font-weight: 600;
-      }
-      .load-more-q {
-        margin: 8px 16px 16px;
-        padding: 12px;
-        text-align: center;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--brand-ink);
-        font-size: 14px;
-        font-weight: 600;
-        border-radius: var(--radius);
-        cursor: pointer;
-        width: calc(100% - 32px);
-      }
-      .stock-sec-head {
-        margin: 18px 18px 6px;
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text);
-      }
-    </style>
   </head>
   <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
     <header class="detail-head">
-      <button
-        class="icon-btn"
-        aria-label="返回"
-        onclick="
-          history.length > 1 ? history.back() : (location.href = 'index.html')
-        "
-      >
-        <span
-          class="ui-icon"
-          style="--icon: url(/assets/icons/arrow-left.svg)"
-        ></span>
-      </button>
-      <div class="ht page-identity">
-        <a class="page-brand" href="/" aria-label="前序首页"
-          ><img
-            src="/assets/brand/qianxu-symbol-v1.png"
-            width="28"
-            height="28"
-            alt=""
-          /><span>前序</span></a
-        ><span class="page-kind">关联行情</span>
-      </div>
-      <div class="detail-head-actions">
-        <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">
+      <div class="detail-head-left">
+        <button
+          type="button"
+          class="icon-btn"
+          id="backBtn"
+          aria-label="返回上一页"
+        >
           <span
             class="ui-icon"
+            aria-hidden="true"
+            style="--icon: url(/assets/icons/arrow-left.svg)"
+          ></span>
+          <span class="btn-label">返回</span>
+        </button>
+        <div class="ht page-identity">
+          <a class="page-brand" href="/" aria-label="前序首页"
+            ><img
+              src="/assets/brand/qianxu-symbol-v1.png"
+              width="28"
+              height="28"
+              alt=""
+            /><span>前序</span></a
+          ><span class="page-kind">关联行情</span>
+        </div>
+      </div>
+      <div class="detail-head-actions">
+        <button
+          type="button"
+          class="labeled-btn"
+          id="refreshQuoteBtn"
+          title="重新读取当前行情 (R)"
+        >
+          <span
+            class="ui-icon"
+            aria-hidden="true"
+            style="--icon: url(/assets/icons/refresh-cw.svg)"
+          ></span>
+          <span class="btn-label">刷新</span>
+        </button>
+        <button
+          type="button"
+          class="labeled-btn"
+          id="cmdTrigger"
+          aria-haspopup="dialog"
+          title="打开命令面板 (⌘K)"
+        >
+          <span
+            class="ui-icon"
+            aria-hidden="true"
+            style="--icon: url(/assets/icons/search.svg)"
+          ></span>
+          <span class="btn-label">命令</span>
+        </button>
+        <button
+          type="button"
+          class="labeled-btn"
+          id="helpBtn"
+          aria-haspopup="dialog"
+          title="查看键盘快捷键 (?)"
+        >
+          <span class="btn-label">快捷键</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeBtn"
+          aria-pressed="false"
+          aria-label="切换深浅主题"
+          title="切换主题 (T)"
+        >
+          <span
+            class="ui-icon"
+            aria-hidden="true"
             style="--icon: url(/assets/icons/sun-moon.svg)"
           ></span>
+          <span class="btn-label">浅色</span>
         </button>
       </div>
     </header>
 
-    <main class="wrap" id="main"><div class="empty">加载行情中…</div></main>
+    <main class="wrap" id="mainContent">
+      <div class="stock-status-wrap">
+        <div
+          id="actionStatusBar"
+          class="action-status-bar"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div class="status-bar-left">
+            <span class="status-badge warn" data-status-badge>加载中</span>
+            <span class="status-bar-msg" data-status-msg>正在读取关联标的行情…</span>
+          </div>
+          <button type="button" class="status-undo-btn" data-status-undo hidden>撤销</button>
+        </div>
+      </div>
+
+      <section id="marketListSection" aria-label="情报关联标的列表">
+        <h1 class="stock-sec-head" id="stockHeading">情报关联标的 · 按波动幅度排序</h1>
+        <div class="mkt-tabs" id="mktTabs" role="tablist" aria-label="市场筛选">
+          <button type="button" class="mkt-tab active" role="tab" data-mkt="ALL" aria-selected="true" aria-controls="quoteList">全部</button>
+          <button type="button" class="mkt-tab" role="tab" data-mkt="US" aria-selected="false" aria-controls="quoteList">美股</button>
+          <button type="button" class="mkt-tab" role="tab" data-mkt="HK" aria-selected="false" aria-controls="quoteList">港股</button>
+          <button type="button" class="mkt-tab" role="tab" data-mkt="CN" aria-selected="false" aria-controls="quoteList">A股</button>
+        </div>
+        <div id="quoteListHost" aria-busy="true">
+          <div class="q-card" style="padding: 0" id="quoteList">
+            <div class="skel-quote-row"><div class="skel-line short"></div><div class="skel-line" style="width:88px"></div></div>
+            <div class="skel-quote-row"><div class="skel-line short"></div><div class="skel-line" style="width:88px"></div></div>
+            <div class="skel-quote-row"><div class="skel-line short"></div><div class="skel-line" style="width:88px"></div></div>
+            <div class="skel-quote-row"><div class="skel-line short"></div><div class="skel-line" style="width:88px"></div></div>
+            <div class="skel-quote-row"><div class="skel-line short"></div><div class="skel-line" style="width:88px"></div></div>
+          </div>
+        </div>
+        <div id="moreQuotesHost"></div>
+        <div id="quoteNoteHost"></div>
+      </section>
+
+      <section id="symbolDetailSection" hidden aria-label="单个标的详情" aria-busy="true">
+        <div class="q-card q-hero">
+          <div class="skeleton-lines">
+            <div class="skel-line short"></div>
+            <div class="skel-line title"></div>
+            <div class="skel-line short"></div>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <nav class="tabbar" aria-label="主导航">
       <a class="tabbar-btn" href="index.html"
         ><span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/newspaper.svg)"
         ></span
         ><span>情报</span></a
       >
-      <a class="tabbar-btn active" href="stock.html"
+      <a class="tabbar-btn active" href="stock.html" aria-current="page"
         ><span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/chart-no-axes-combined.svg)"
         ></span
         ><span>行情</span></a
       >
-      <button class="tabbar-btn" id="chatBtn">
+      <button type="button" class="tabbar-btn" id="chatBtn">
         <span
           class="ui-icon"
+          aria-hidden="true"
           style="--icon: url(/assets/icons/message-circle.svg)"
         ></span
         ><span>问 AI</span>
@@ -282,23 +194,30 @@
 
     <script src="assets/vendor/marked.js"></script>
     <script src="assets/vendor/purify.js"></script>
-    <script src="assets/app.js?v=20261209e"></script>
+    <script src="assets/app.js?v=20261216a"></script>
     <script>
       var A = window.AID;
       var selectedMarket = "ALL";
+      var kbdRowIdx = -1;
+
+      A.bindChatControls();
+      A.syncThemeUI();
+
+      document.getElementById("backBtn").onclick = function () {
+        if (history.length > 1) history.back();
+        else location.href = "index.html";
+      };
       document.getElementById("themeBtn").onclick = A.toggleTheme;
+      document.getElementById("cmdTrigger").onclick = function () {
+        A.openCommandPalette();
+      };
+      document.getElementById("helpBtn").onclick = A.openShortcutsHelp;
       document.getElementById("chatBtn").onclick = function () {
         A.openChat();
       };
 
-      function chgCls(v) {
-        return v >= 0 ? "up" : "down";
-      }
-      function chgStr(v) {
-        return (v >= 0 ? "+" : "") + v.toFixed(2) + "%";
-      }
       function priceStr(q) {
-        return q.currency + q.price;
+        return (q.currency || "") + q.price;
       }
 
       async function getQuotes(symbols) {
@@ -315,12 +234,13 @@
       }
 
       function heroCard(q) {
-        var c = chgCls(q.changePercent);
+        var c = A.changeToneClass(q.changePercent);
+        var chgLabel = A.formatChangeText(q.changePercent);
         return (
           '<div class="q-card q-hero">' +
-          '<div class="q-hero-top"><div><span class="q-name">' +
+          '<div class="q-hero-top"><div><h1 class="q-name" style="display:inline">' +
           A.esc(q.name) +
-          '</span><span class="q-sym">' +
+          '</h1><span class="q-sym">' +
           A.esc(q.symbol) +
           "</span>" +
           '<span class="q-mkt">' +
@@ -334,16 +254,22 @@
           '<div class="q-chg ' +
           c +
           '">' +
-          chgStr(q.changePercent) +
+          A.esc(chgLabel) +
           "</div>" +
-          '<div class="q-time">' +
-          A.esc(q.time || "") +
+          '<div class="q-time">报价时间：' +
+          A.esc(q.time || "暂无") +
           "</div>" +
+          '<div class="q-hero-actions" role="group" aria-label="标的操作">' +
           '<button type="button" class="q-ask-btn" id="stockAskBtn">' +
           A.icon("message-circle") +
           "<span>问 AI 梳理 " +
           A.esc(q.name) +
-          " 近期情报催化</span></button></div>"
+          " 近期情报催化</span></button>" +
+          '<button type="button" class="labeled-btn" id="copyStockBtn">' +
+          A.icon("share-2") +
+          '<span class="btn-label">复制标的链接</span></button>' +
+          '<a class="labeled-btn" href="stock.html">查看全部标的</a>' +
+          "</div></div>"
         );
       }
 
@@ -352,14 +278,16 @@
           return Math.abs(b.changePercent) - Math.abs(a.changePercent);
         });
         var h = '<div class="q-card" style="padding:0" id="quoteList">';
-        sorted.forEach(function (q) {
-          var c = chgCls(q.changePercent);
+        sorted.forEach(function (q, idx) {
+          var c = A.changeToneClass(q.changePercent);
           h +=
-            '<div class="q-row" data-mkt="' +
+            '<a class="q-row" data-mkt="' +
             A.esc(q.market) +
-            '" onclick="location.href=\'stock.html?symbol=' +
+            '" data-row-idx="' +
+            idx +
+            '" href="stock.html?symbol=' +
             encodeURIComponent(q.symbol) +
-            "'\">" +
+            '">' +
             '<div class="l"><div class="nm">' +
             A.esc(q.name) +
             '</div><div class="sy">' +
@@ -372,9 +300,9 @@
             '</div><div class="c ' +
             c +
             '">' +
-            chgStr(q.changePercent) +
+            A.esc(A.formatChangeText(q.changePercent)) +
             "</div></div>" +
-            "</div>";
+            "</a>";
         });
         return h + "</div>";
       }
@@ -382,7 +310,11 @@
       function noteHTML(d) {
         return (
           '<div class="note">' +
-          (d.error ? "行情服务暂不可用(" + A.esc(d.error) + ")<br>" : "") +
+          (d.error
+            ? '<span class="status-badge err">错误</span> 行情服务暂不可用（' +
+              A.esc(d.error) +
+              "）<br>"
+            : "") +
           A.esc(
             d.note || "A股/港股盘中接近实时，美股约延迟15分钟 · 来源：新浪财经",
           ) +
@@ -398,7 +330,9 @@
         });
         if (!hit.length) return "";
         var h =
-          '<div class="stock-sec-head">关联情报（' + hit.length + ' 篇）</div><div class="rel-news">';
+          '<h2 class="stock-sec-head">关联情报（' +
+          hit.length +
+          ' 篇）</h2><div class="rel-news">';
         hit.slice(0, 15).forEach(function (n) {
           h +=
             '<a href="detail.html?id=' +
@@ -412,31 +346,60 @@
         return h + "</div>";
       }
 
-      function filterMarket(mkt) {
+      function filterMarket(mkt, notify) {
         selectedMarket = mkt;
-        document.querySelectorAll(".mkt-tab").forEach(function (t) {
-          t.classList.toggle("active", t.getAttribute("data-mkt") === mkt);
+        kbdRowIdx = -1;
+        document.querySelectorAll("#mktTabs .mkt-tab").forEach(function (t) {
+          var active = t.getAttribute("data-mkt") === mkt;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
         });
+        var visibleCount = 0;
         document.querySelectorAll("#quoteList .q-row").forEach(function (row) {
-          row.style.display =
-            mkt === "ALL" || row.getAttribute("data-mkt") === mkt ? "" : "none";
+          var show = mkt === "ALL" || row.getAttribute("data-mkt") === mkt;
+          row.hidden = !show;
+          row.classList.remove("kbd-active");
+          if (show) visibleCount++;
         });
+        if (notify) {
+          var names = { ALL: "全部市场", US: "美股", HK: "港股", CN: "A股" };
+          A.announce(
+            "已筛选「" + (names[mkt] || mkt) + "」，当前显示 " + visibleCount + " 只标的",
+            { tone: "ok" },
+          );
+        }
       }
 
       (function () {
-        var main = document.getElementById("main");
         var symbol = A.getParam("symbol");
+        var listSec = document.getElementById("marketListSection");
+        var detailSec = document.getElementById("symbolDetailSection");
+        var quoteListHost = document.getElementById("quoteListHost");
+        var moreQuotesHost = document.getElementById("moreQuotesHost");
+        var quoteNoteHost = document.getElementById("quoteNoteHost");
         var BATCH = 30;
         var allSyms = [];
         var loadedQuotes = [];
         var cursor = 0;
         var loadingQuotes = false;
 
-        async function loadMoreQuotes() {
+        document.querySelectorAll("#mktTabs .mkt-tab").forEach(function (btn) {
+          btn.onclick = function () {
+            filterMarket(btn.getAttribute("data-mkt"), true);
+          };
+        });
+        A.bindTablistKeyboard(document.getElementById("mktTabs"));
+
+        async function loadMoreQuotes(isReset) {
           if (loadingQuotes) return;
+          if (isReset) {
+            cursor = 0;
+            loadedQuotes = [];
+          }
           var chunk = allSyms.slice(cursor, cursor + BATCH);
           if (!chunk.length) return;
           loadingQuotes = true;
+          quoteListHost.setAttribute("aria-busy", "true");
           var previousButton = document.getElementById("moreQuotes");
           if (previousButton) {
             previousButton.disabled = true;
@@ -444,74 +407,168 @@
           }
           var d = await getQuotes(chunk);
           loadingQuotes = false;
+          quoteListHost.setAttribute("aria-busy", "false");
           if (!d.error) cursor += chunk.length;
           loadedQuotes = loadedQuotes.concat(d.quotes || []);
-          var tabs =
-            '<div class="mkt-tabs">' +
-            '<button class="mkt-tab active" data-mkt="ALL" onclick="filterMarket(\'ALL\')">全部</button>' +
-            '<button class="mkt-tab" data-mkt="US" onclick="filterMarket(\'US\')">美股</button>' +
-            '<button class="mkt-tab" data-mkt="HK" onclick="filterMarket(\'HK\')">港股</button>' +
-            '<button class="mkt-tab" data-mkt="CN" onclick="filterMarket(\'CN\')">A股</button></div>';
-          var more =
+
+          quoteListHost.innerHTML = loadedQuotes.length
+            ? listRows(loadedQuotes)
+            : '<div class="empty" role="alert">行情暂时无法加载，请点击顶部「刷新」重试</div>';
+          moreQuotesHost.innerHTML =
             cursor < allSyms.length
-              ? '<button class="load-more-q" id="moreQuotes">加载更多标的（剩余 ' +
+              ? '<button type="button" class="load-more-q" id="moreQuotes">加载更多标的（剩余 ' +
                 (allSyms.length - cursor) +
                 " 只）</button>"
               : "";
-          main.innerHTML =
-            '<div class="stock-sec-head">情报关联标的 · 按波动幅度排序</div>' +
-            tabs +
-            (loadedQuotes.length
-              ? listRows(loadedQuotes)
-              : '<div class="empty">行情加载失败</div>') +
-            more +
-            noteHTML(d);
+          quoteNoteHost.innerHTML = noteHTML(d);
+
           var btn = document.getElementById("moreQuotes");
-          if (btn) btn.onclick = loadMoreQuotes;
+          if (btn) btn.onclick = function () { loadMoreQuotes(false); };
           window.filterMarket = filterMarket;
-          filterMarket(selectedMarket);
+          filterMarket(selectedMarket, false);
+          if (d.error) {
+            A.announce("行情读取失败：" + d.error, { tone: "error" });
+          } else {
+            A.announce("已加载 " + loadedQuotes.length + " 只关联标的行情", {
+              tone: "ok",
+              silentToast: !isReset,
+            });
+          }
         }
 
-        if (symbol) {
-          Promise.all([getQuotes([symbol]), A.request({ q: symbol, limit: 20 })]).then(
-            function (results) {
-              var d = results[0];
-              var newsRes = results[1] || { items: [] };
-              var q = (d.quotes || [])[0];
-              main.innerHTML =
-                (q
-                  ? heroCard(q)
-                  : '<div class="empty">未找到 ' + A.esc(symbol) + " 的行情</div>") +
-                noteHTML(d) +
-                relatedNews(symbol, newsRes.items || []);
-              var askBtn = document.getElementById("stockAskBtn");
-              if (askBtn && q) {
-                askBtn.onclick = function () {
-                  A.openChat({
-                    prompt:
-                      "请结合站内最新情报归档，梳理 " +
-                      q.name +
-                      "（" +
-                      q.symbol +
-                      "）最近的关键科技与业务催化事件及主要风险点。",
-                  });
-                };
-              }
-            },
-          );
-        } else {
+        async function loadSymbolDetail(isManualRefresh) {
+          listSec.hidden = true;
+          detailSec.hidden = false;
+          detailSec.setAttribute("aria-busy", "true");
+          if (isManualRefresh) {
+            A.announce("正在重新读取 " + symbol + " 实时行情…", { tone: "loading" });
+          }
+          var results = await Promise.all([
+            getQuotes([symbol]),
+            A.request({ q: symbol, limit: 20 }).catch(function () { return { items: [] }; }),
+          ]);
+          var d = results[0];
+          var newsRes = results[1] || { items: [] };
+          var q = (d.quotes || [])[0];
+          detailSec.setAttribute("aria-busy", "false");
+          detailSec.innerHTML =
+            (q
+              ? heroCard(q)
+              : '<div class="empty" role="alert">未找到 ' + A.esc(symbol) + ' 的行情<br><br><a class="action-pill primary" href="stock.html">返回全部标的</a></div>') +
+            noteHTML(d) +
+            relatedNews(symbol, newsRes.items || []);
+          var askBtn = document.getElementById("stockAskBtn");
+          if (askBtn && q) {
+            askBtn.onclick = function () {
+              A.openChat({
+                prompt:
+                  "请结合站内最新情报归档，梳理 " +
+                  q.name +
+                  "（" +
+                  q.symbol +
+                  "）最近的关键科技与业务催化事件及主要风险点。",
+              });
+            };
+          }
+          var copyBtn = document.getElementById("copyStockBtn");
+          if (copyBtn && q) {
+            copyBtn.onclick = function () {
+              A.copyText(location.href, q.name + " 行情链接");
+            };
+          }
+          if (q) {
+            document.title = q.name + "（" + q.symbol + "）行情 · 前序";
+            A.announce(
+              q.name + " 当前 " + priceStr(q) + "（" + A.formatChangeText(q.changePercent) + "）",
+              { tone: "ok", silentToast: !isManualRefresh },
+            );
+          } else {
+            A.announce("未获取到 " + symbol + " 的报价", { tone: "error" });
+          }
+        }
+
+        function refreshCurrentQuotes() {
+          if (symbol) {
+            loadSymbolDetail(true);
+          } else if (allSyms.length) {
+            A.announce("正在重新读取关联标的行情…", { tone: "loading" });
+            loadMoreQuotes(true);
+          } else {
+            initMarketList(true);
+          }
+        }
+
+        function initMarketList(isManualRefresh) {
+          listSec.hidden = false;
+          detailSec.hidden = true;
           A.request({ symbols: 1 })
             .then(function (d) {
               allSyms = (d && d.symbols) || [];
               if (!allSyms.length) {
-                main.innerHTML = '<div class="empty">资讯暂无关联标的</div>';
+                quoteListHost.setAttribute("aria-busy", "false");
+                quoteListHost.innerHTML = '<div class="empty">资讯暂无关联标的</div>';
+                A.announce("当前暂无关联标的", { tone: "info" });
                 return;
               }
-              return loadMoreQuotes();
+              return loadMoreQuotes(Boolean(isManualRefresh));
             })
             .catch(function () {
-              main.innerHTML = '<div class="empty">标的暂时无法加载，请刷新重试。</div>';
+              quoteListHost.setAttribute("aria-busy", "false");
+              quoteListHost.innerHTML =
+                '<div class="empty" role="alert">标的暂时无法加载，请点击「刷新」重试。</div>';
+              A.announce("关联标的列表读取失败", { tone: "error" });
             });
+        }
+
+        document.getElementById("refreshQuoteBtn").onclick = refreshCurrentQuotes;
+        A.registerPageHooks({
+          onRefresh: refreshCurrentQuotes,
+          onSearch: function () {
+            A.openCommandPalette();
+          },
+          onSelectMarket: function (mkt) {
+            if (symbol) {
+              location.href = "stock.html";
+            } else {
+              filterMarket(mkt, true);
+            }
+          },
+        });
+
+        // Keyboard J/K/Enter navigation on stock list
+        document.addEventListener("keydown", function (e) {
+          var tag = (e.target && e.target.tagName) || "";
+          var typing =
+            tag === "INPUT" ||
+            tag === "TEXTAREA" ||
+            tag === "SELECT" ||
+            (e.target && e.target.isContentEditable);
+          if (typing || document.querySelector("dialog.aid-dialog[open]")) return;
+          if (e.key === "a" || e.key === "A") {
+            e.preventDefault();
+            A.openChat();
+            return;
+          }
+          if (symbol) return;
+          var rows = Array.from(document.querySelectorAll("#quoteList .q-row:not([hidden])"));
+          if (!rows.length) return;
+          if (e.key === "j" || e.key === "J") {
+            e.preventDefault();
+            kbdRowIdx = Math.min(rows.length - 1, kbdRowIdx < 0 ? 0 : kbdRowIdx + 1);
+            rows.forEach(function (r, i) { r.classList.toggle("kbd-active", i === kbdRowIdx); });
+            rows[kbdRowIdx].focus();
+          } else if (e.key === "k" || e.key === "K") {
+            e.preventDefault();
+            kbdRowIdx = Math.max(0, kbdRowIdx <= 0 ? 0 : kbdRowIdx - 1);
+            rows.forEach(function (r, i) { r.classList.toggle("kbd-active", i === kbdRowIdx); });
+            rows[kbdRowIdx].focus();
+          }
+        });
+
+        if (symbol) {
+          loadSymbolDetail(false);
+        } else {
+          initMarketList(false);
         }
       })();
     </script>
