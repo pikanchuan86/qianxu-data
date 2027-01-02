@@ -1,0 +1,1 @@
+[{"id":"e5c7192ed1c817d4","title":"CP/M 2.2在真实Z80硬件上运行，Arduino Mega 2560充当桥接","category":"消费电子","source":"Hacker News","ts":"2026-01-07T16:00:00-06:00","url":"https://tinycomputers.io/posts/cpm-on-physical-retroshield-z80.html","summary":"开发者在真实Zilog Z80 CPU上运行CP/M 2.2，配备1MB DRAM和SD卡存储，Arduino Mega 2560控制总线并模拟外设，成功运行Zork。","tags":["CP/M","Z80","Arduino","复古计算"],"stocks":[]}]
